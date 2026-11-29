@@ -14,6 +14,10 @@ import { querySOLR, deleteJobByUrl, upsertJobs, upsertCompany } from "./solr.js"
 import { generateJobsMarkdown } from "./src/markdown-generator.js";
 import { assertCanary } from "./src/premium.js";
 import companyConfig from "./config/company.js";
+import { readFileSync } from "node:fs";
+const ROMANIAN_LOCALITIES = new Set(
+  JSON.parse(readFileSync(new URL("./config/ro-localities.json", import.meta.url), "utf8")).map((n) => n.toLowerCase())
+);
 
 // ============================================================================
 // CONFIGURATION CONSTANTS — derived from config/company.json
@@ -183,6 +187,7 @@ function transformJobsForSOLR(payload) {
 
   // Create lookup set for O(1) city validation
   const citySet = new Set(romanianCities.map(c => c.toLowerCase()));
+  for (const name of ROMANIAN_LOCALITIES) citySet.add(name);
 
   /**
    * Normalizes work mode strings to standard values
