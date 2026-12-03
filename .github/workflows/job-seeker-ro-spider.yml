@@ -34,7 +34,8 @@ jobs:
         # stopped "Run scraper" below from ever executing, for days
         # (2026-09-2x). Same root cause and fix as
         # peviitor-scrapers/sennder-bucharest-srl-nodejs-scraper.
-        continue-on-error: true
+        # 2026-12: a failing test now fails the run and opens the auto-heal issue (it was non-blocking since the 2026-09-24 demoanaf.ro incident).
+        continue-on-error: false
         run: |
           npm run test:unit
           sed -i 's|<title>Test Report</title>|<title>Pre-scrape: Unit Tests — MEJIX SRL</title>|;s|<h1 id="title">Test Report</h1>|<h1 id="title">Pre-scrape: Unit Tests — MEJIX SRL</h1>|' test-report.html
@@ -45,7 +46,8 @@ jobs:
         # anaf.searchCompany() live against demoanaf.ro, which was returning
         # HTTP 402 -- this exact step (with no continue-on-error) is what
         # blocked "Run scraper" below from running at all.
-        continue-on-error: true
+        # 2026-12: a failing test now fails the run and opens the auto-heal issue (it was non-blocking since the 2026-09-24 demoanaf.ro incident).
+        continue-on-error: false
         run: |
           npm run test:integration
           sed -i 's|<title>Test Report</title>|<title>Pre-scrape: Integration Tests — MEJIX SRL</title>|;s|<h1 id="title">Test Report</h1>|<h1 id="title">Pre-scrape: Integration Tests — MEJIX SRL</h1>|' test-report.html
@@ -69,7 +71,8 @@ jobs:
         # Same live demoanaf.ro dependency -- non-blocking so a broken
         # external demo endpoint can't also skip Consistency Tests below,
         # after a scrape that already succeeded.
-        continue-on-error: true
+        # 2026-12: a failing test now fails the run and opens the auto-heal issue (it was non-blocking since the 2026-09-24 demoanaf.ro incident).
+        continue-on-error: false
         run: |
           npm run test:e2e
           sed -i 's|<title>Test Report</title>|<title>Post-scrape: E2E Tests — MEJIX SRL</title>|;s|<h1 id="title">Test Report</h1>|<h1 id="title">Post-scrape: E2E Tests — MEJIX SRL</h1>|' test-report.html
