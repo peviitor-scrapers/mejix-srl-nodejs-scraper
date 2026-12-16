@@ -14,7 +14,7 @@
 
 ## Current Job Listings (2)
 
-_Generated: 2026-12-16T02:00:21.057Z_
+_Generated: 2026-12-16T16:49:20.057Z_
 
 ### Full Stack Developer (AI-Augmented)-Level: Senior
 
